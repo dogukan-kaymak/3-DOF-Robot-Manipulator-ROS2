@@ -9,6 +9,12 @@ Bu proje, sıfırdan tasarlanıp üretilmiş **3 Serbestlik Dereceli (3-DOF) Ser
 
 Proje; 3 boyutlu mekanik tasarım (Autodesk Inventor), gömülü sistemler (ESP32/Arduino) ve Robotik İşletim Sistemleri (ROS2) alanlarındaki çok disiplinli mühendislik yetkinliklerini sergilemektedir.
 
+| Donanım | CAD modeli |
+|---|---|
+| <img src="photos/ROS2_Manipulator_Physical_Hardware.jpeg" height="320" alt="Donanım"> | <img src="photos/ROS2_Manipulator_CAD_Model.png" height="320" alt="CAD modeli"> |
+
+![RViz içinde MoveIt2 ile planlama](photos/ROS2_Manipulator_RViz_UI.jpeg)
+
 ## Anahtar Özellikler
 
 *   **Docker Konteynerizasyonu:** Tüm ROS2 Jazzy ekosistemi Docker kullanılarak konteynerize edilmiştir. Bu mimari, kütüphane çakışmalarını ("dependency hell") sıfıra indirir ve sistemin farklı bilgisayarlarda anında çalışabilmesine (plug-and-play) olanak tanır.
@@ -21,6 +27,8 @@ Proje; 3 boyutlu mekanik tasarım (Autodesk Inventor), gömülü sistemler (ESP3
 *   **Denavit-Hartenberg (DH) & Kinematik:** İleri ve ters kinematik, DH parametreleri üzerinden parametrik olarak çözülmüştür. Yörünge planlamasında "tekillik" (singularity) sorunlarından kaçınmak için Jacobian matris analizleri yapılmıştır.
 *   **Serbest Sürüş (Free-Drive) & Öğretme Modu:** Motor torklarını keserek robotun insan eliyle fiziksel olarak yönlendirilmesine olanak tanıyan özel Python düğümü (`free_drive.py`). Bu esnada eklem açıları gerçek zamanlı olarak RViz'e aktarılır, böylece robota fiziksel yörünge öğretilebilir ve dinamik sıfır (Home) noktası atanabilir.
 *   **Gerçek Zamanlı HIL (Hardware-in-the-Loop):** Windows (WSL) ve ESP32 mikrodenetleyicileri arasındaki seri haberleşme yönlendirmesi sayesinde, MoveIt2'nin ürettiği eklem uzayı yörüngeleri düşük gecikmeyle (low-latency) donanıma aktarılır.
+
+> **Not:** Dockerfile ve ESP32 için Micro-ROS yazılımı henüz bu depoda yok. `Documentation/` altındaki kodlar tek başına çalışan motor ve PID testleridir.
 
 ## Klasör Yapısı
 

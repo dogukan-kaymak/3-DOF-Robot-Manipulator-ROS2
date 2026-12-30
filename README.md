@@ -7,6 +7,12 @@ This repository contains the complete software and hardware architecture for a *
 
 The project spans multiple disciplines, including 3D mechanical design (Autodesk Inventor), embedded systems (ESP32/Arduino), and distributed robotic operating systems.
 
+| Hardware | CAD model |
+|---|---|
+| <img src="photos/ROS2_Manipulator_Physical_Hardware.jpeg" height="320" alt="Hardware"> | <img src="photos/ROS2_Manipulator_CAD_Model.png" height="320" alt="CAD model"> |
+
+![MoveIt2 planning in RViz](photos/ROS2_Manipulator_RViz_UI.jpeg)
+
 ## Key Features
 
 *   **Docker Containerization**: The entire ROS2 Jazzy ecosystem is containerized via Docker. This eliminates dependency conflicts, ensuring cross-platform reproducibility and a clean "plug-and-play" development environment.
@@ -27,6 +33,8 @@ The project spans multiple disciplines, including 3D mechanical design (Autodesk
 *   `photos/`: Visual documentation of the physical robot and UI interfaces.
 *   `Motor_Test/` & `Motor_PID_Test/`: Embedded C/C++ firmware for the ESP32 to handle PID velocity/position control and encoder reading.
 
+> **Note:** The Dockerfile and the Micro-ROS firmware for the ESP32 are not in this repository yet. The sketches under `Documentation/` are the standalone motor and PID tests.
+
 ## Getting Started
 *(Please note: Running the full hardware stack requires WSL port routing and physical ESP32 connections.)*
 
@@ -34,7 +42,7 @@ The project spans multiple disciplines, including 3D mechanical design (Autodesk
 2.  Source your ROS2 installation: `source /opt/ros/jazzy/setup.bash`
 3.  Build the packages: `colcon build`
 4.  Launch the simulation/hardware: `ros2 launch mechanism_308_moveit_config demo.launch.py`
-5.  To activate manual teaching: `ros2 run ros2_console_tools free_drive.py`
+5.  To activate manual teaching: `python3 free_drive.py`
 
 ---
 *This repository serves as a professional portfolio artifact demonstrating expertise in Mechatronics Engineering, Kinematics, and ROS2 ecosystem development.*
